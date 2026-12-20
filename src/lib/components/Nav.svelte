@@ -100,7 +100,7 @@
 		height: 68px;
 	}
 
-	/* lockup from the Turas brand kit: tricolour "i" mark beside a stacked wordmark */
+	/* tricolour "i" mark beside a stacked wordmark */
 	.brand {
 		display: flex;
 		align-items: center;

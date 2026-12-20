@@ -25,7 +25,7 @@
 	title="Help young people build."
 	lede="Support the communities, projects and events that bring young builders together across Ireland."
 >
-	<Button href="#donate" size="lg" variant="secondary">Choose an amount</Button>
+	<Button href="#donate" size="lg" variant="secondary">Support us</Button>
 	{#snippet aside()}
 		<!-- what support pays for; the cards fan apart on hover -->
 		<ul class="funds" aria-label="What your support pays for">
