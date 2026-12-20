@@ -4,7 +4,7 @@
 </script>
 
 <svelte:head>
-	<title>Donate - Innovation Ireland</title>
+	<title>Support - Innovation Ireland</title>
 	<meta name="color-scheme" content="light" />
 	<meta
 		name="description"
