@@ -7,9 +7,6 @@
 	import Photo from '$lib/components/Photo.svelte';
 	import Button from '$lib/components/Button.svelte';
 	import Arrow from '$lib/components/Arrow.svelte';
-	import Sticker from '$lib/components/Sticker.svelte';
-	import Tape from '$lib/components/Tape.svelte';
-	import { tilt } from '$lib/motion';
 	import { communities } from '$lib/data/communities';
 	import { recentEvents, upcomingEvents } from '$lib/data/events';
 	import { photos } from '$lib/data/photos';
@@ -22,7 +19,7 @@
 	<title>Innovation Ireland – Ireland’s home for young builders</title>
 	<meta
 		name="description"
-		content="Innovation Ireland is a nonprofit community of 100+ young builders across Ireland. Join a local community, build projects and take part in hackathons."
+		content="Innovation Ireland is a nonprofit community of 300+ young builders across Ireland. Join a local community, build projects and take part in hackathons."
 	/>
 </svelte:head>
 
@@ -33,7 +30,6 @@
 	<section id="communities" class="section">
 		<div class="wrap local">
 			<div>
-				<Tape text="Communities" color="var(--green-deep)" />
 				<h2>Find your community.</h2>
 				<p class="lede">Pick a group on the map or the list to join. No experience needed.</p>
 				<ul>
@@ -63,7 +59,6 @@
 
 	<section class="section events tint">
 		<div class="wrap">
-			<Tape text="Events" rotate={1.5} />
 			<div class="title">
 				<h2>{upcomingEvents.length ? 'Upcoming events.' : 'Recent events.'}</h2>
 				<Button variant="outline" href="/events">All events <Arrow /></Button>
@@ -76,7 +71,7 @@
 						<li>
 							<a href={event.writeup || event.href || '/events'}>
 								{#if event.photo}
-									<div class="photo" use:tilt={6}>
+									<div class="photo">
 										<Photo photo={photos[event.photo]} sizes="(max-width: 760px) 95vw, 400px" position={event.photoPosition} />
 									</div>
 								{/if}
@@ -93,18 +88,11 @@
 
 	<Story />
 
-	<section class="join green grid-lines" data-drag-area>
-		<div class="sheet" aria-hidden="true">
-			<span class="s1"><Sticker draggable rotate={-9}>Hackathons</Sticker></span>
-			<span class="s2"><Sticker draggable shape="circle" color="#ffda58" rotate={10}>Robots welcome</Sticker></span>
-			<span class="s3"><Sticker draggable shape="rect" color="#fff" ink="var(--green-deep)" rotate={6}>Bring a project</Sticker></span>
-			<span class="s4"><Sticker draggable color="var(--ink)" ink="#fff" rotate={-5}>Make friends</Sticker></span>
-		</div>
+	<section class="join green grid-lines">
 		<div class="wrap">
 			<h2>Come build with us.</h2>
 			<p>Free to join. No experience needed.</p>
 			<Button href={links.join} variant="secondary" size="lg">Join the community <Arrow /></Button>
-			<small class="hint" aria-hidden="true">Psst, the stickers peel off.</small>
 		</div>
 	</section>
 </div>
@@ -226,55 +214,20 @@
 	}
 
 	.photo {
-		position: relative;
-		margin-bottom: 1.35rem;
-		padding: 0.55rem;
-		background: #fff;
-		border-radius: 3px;
-		box-shadow: 0 1px 4px #16291922, 0 14px 26px -12px #122c2240;
-		rotate: var(--angle, -1.5deg);
-		transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-		transition:
-			rotate 0.35s var(--ease),
-			transform 0.35s var(--ease),
-			box-shadow 0.35s var(--ease);
-	}
-
-	/* a strip of masking tape holding each print to the page */
-	.photo::before {
-		content: '';
-		position: absolute;
-		z-index: 1;
-		top: -0.7rem;
-		left: 36%;
-		width: 28%;
-		height: 1.6rem;
-		rotate: var(--slant, 3deg);
-		background: var(--tape, #ffe574ca);
-		clip-path: polygon(0 0, 100% 0, 99% 17%, 100% 25%, 98% 48%, 100% 64%, 99% 82%, 100% 100%, 0 100%, 1% 81%, 0 70%, 2% 53%, 0 36%, 1% 22%);
-	}
-
-	li:nth-child(2) .photo {
-		--angle: 1.2deg;
-		--slant: -6deg;
-		--tape: #9cd4f0bd;
-	}
-
-	li:nth-child(3) .photo {
-		--angle: -0.8deg;
-		--slant: 8deg;
-		--tape: #ffb47bb8;
+		border-radius: 14px;
+		overflow: hidden;
+		margin-bottom: 1.25rem;
 	}
 
 	.photo :global(img) {
 		aspect-ratio: 3 / 2;
 		width: 100%;
 		object-fit: cover;
+		transition: scale 0.45s var(--ease);
 	}
 
-	ol a:is(:hover, :focus-visible) .photo {
-		rotate: 0deg;
-		box-shadow: 0 1px 4px #16291922, 0 26px 34px -16px #122c2250;
+	ol a:is(:hover, :focus-visible) :global(img) {
+		scale: 1.06;
 	}
 
 	time {
@@ -300,55 +253,13 @@
 	}
 
 	.join {
-		position: relative;
-		overflow: clip;
-		padding-block: calc(var(--space) * 1.15);
+		padding-block: var(--space);
 		text-align: center;
-	}
-
-	.join .wrap {
-		position: relative;
 	}
 
 	.join p {
 		font-size: var(--fs-lg);
 		margin: 1rem 0 1.75rem;
-	}
-
-	.hint {
-		display: block;
-		margin-top: 1.4rem;
-		font-size: 0.9rem;
-		font-weight: 600;
-		color: rgba(255, 255, 255, 0.78);
-	}
-
-	.sheet > span {
-		position: absolute;
-	}
-
-	.s1 {
-		top: 18%;
-		left: 11%;
-	}
-
-	.s2 {
-		top: 14%;
-		right: 12%;
-	}
-
-	.s3 {
-		bottom: 18%;
-		left: 17%;
-	}
-
-	.s4 {
-		bottom: 20%;
-		right: 18%;
-	}
-
-	.home :global(.tape) {
-		margin-bottom: 1.1rem;
 	}
 
 	/* the hovered community's number turns into the same orange pin as the map */
@@ -387,32 +298,6 @@
 
 		.island {
 			height: min(105vw, 26rem);
-		}
-
-		.join {
-			padding-block: 7.5rem 8rem;
-		}
-
-		.s1 {
-			top: 1.5rem;
-			left: 4%;
-		}
-
-		.s2 {
-			top: auto;
-			bottom: 1rem;
-			right: 3%;
-		}
-
-		.s2 :global(.sticker) {
-			width: 5.25rem;
-			height: 5.25rem;
-			font-size: 0.8rem;
-		}
-
-		.s3,
-		.s4 {
-			display: none;
 		}
 	}
 </style>
