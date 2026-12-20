@@ -2,13 +2,20 @@
 	import Arrow from '../Arrow.svelte';
 	import Button from '../Button.svelte';
 	import Album from './Album.svelte';
+	import Sticker from '../Sticker.svelte';
 	import { links, memberCount } from '$lib/data/site';
 	import { communities } from '$lib/data/communities';
 </script>
 
 <section class="hero" aria-labelledby="intro">
-	<div class="board">
+	<div class="board" data-drag-area>
 		<div class="copy">
+			<span class="peel free" aria-hidden="true">
+				<Sticker draggable rotate={8}>Free to join</Sticker>
+			</span>
+			<span class="peel led" aria-hidden="true">
+				<Sticker draggable shape="circle" color="#ffda58" rotate={-12}>Youth-led</Sticker>
+			</span>
 			<a class="members" href="#communities">
 				<span class="faces" aria-hidden="true">
 					{#each [0, 1, 2, 3] as index}
@@ -50,9 +57,26 @@
 	}
 
 	.copy {
+		position: relative;
 		margin-inline: auto;
 		width: fit-content;
 		max-width: 100%;
+	}
+
+	/* stickers slapped on the board; visitors can peel them off and move them.
+	   No z-index here, so the sticker's own one stacks against the photos. */
+	.peel {
+		position: absolute;
+	}
+
+	.free {
+		top: -2.9rem;
+		right: 6%;
+	}
+
+	.led {
+		bottom: 2.6rem;
+		left: -4.5rem;
 	}
 
 	h1 {
@@ -143,6 +167,10 @@
 	}
 
 	@media (max-width: 900px) {
+		.peel {
+			display: none;
+		}
+
 		.board {
 			padding: 3.8rem 0 2rem;
 		}

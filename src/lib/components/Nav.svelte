@@ -25,9 +25,9 @@
 
 <header class="nav" class:home>
 	<div class="wrap bar">
-		<a class="brand" href="/">
-			<enhanced:img src="$lib/assets/brand/mark.png?w=120;60" sizes="54px" alt="" />
-			<span>Innovation Ireland</span>
+		<a class="brand" href="/" aria-label="Innovation Ireland home">
+			<enhanced:img src="$lib/assets/brand/mark.png?w=78;52;26" sizes="26px" alt="" />
+			<span aria-hidden="true">Innovation<br />Ireland</span>
 		</a>
 
 		<nav class="links" aria-label="Main">
@@ -100,20 +100,22 @@
 		height: 68px;
 	}
 
+	/* lockup from the Turas brand kit: tricolour "i" mark beside a stacked wordmark */
 	.brand {
 		display: flex;
 		align-items: center;
-		font-weight: 800;
-		font-size: 1.26rem;
-		letter-spacing: -0.055em;
+		gap: 0.45rem;
+		font-weight: 850;
+		font-size: 1.45rem;
+		line-height: 0.84;
+		letter-spacing: -0.057em;
 		text-decoration: none;
 		white-space: nowrap;
 	}
 
 	.brand :global(img) {
-		width: 54px;
+		width: 26px;
 		height: auto;
-		margin-left: -18px;
 	}
 
 	.links {
@@ -208,7 +210,11 @@
 
 	@media (max-width: 1010px) {
 		.brand {
-			font-size: 1.1rem;
+			font-size: 1.2rem;
+		}
+
+		.brand :global(img) {
+			width: 22px;
 		}
 
 		.home .bar {

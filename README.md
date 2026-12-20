@@ -54,6 +54,9 @@ All of it is switched off under `prefers-reduced-motion`.
 | `use:reveal={i}` | fades and slides an element in once, staggered by `i` |
 | `use:scrollProgress` | writes `--p` (0 → 1) as the element crosses the viewport; CSS does the rest |
 | `use:tilt={deg}` | pointer-driven 3D tilt via `--rx` / `--ry` |
+| `use:drag` | pick an element up and move it inside the nearest `[data-drag-area]` |
+| `Sticker draggable` | a sticker visitors can peel off and stick elsewhere (hero, join banner) |
+| `Tape` | label-maker tape section label; its letters punch in once when scrolled into view |
 | `Album` | shuffleable photo prints open a full-size gallery with arrow-key and swipe navigation |
 | `IrelandMap` | spring-animated pixels; in linked mode the town labels and join links highlight each other |
 | `ScrollText` | words light up one after another while scrolling |
