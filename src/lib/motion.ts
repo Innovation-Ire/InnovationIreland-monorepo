@@ -71,13 +71,10 @@ export const scrollProgress: Action<HTMLElement> = (node) => {
 	};
 };
 
-/* shared so the last sticker picked up always lands on top of the others */
-let topLayer = 10;
-
 /**
- * Lets the pointer pick an element up and move it around inside the nearest
- * `[data-drag-area]` (or its positioned parent). Moves with `translate`, so it never
- * fights the element's own transform. Sets `data-dragging` while held.
+ * Drag an element around inside the nearest `[data-drag-area]` (or its offset
+ * parent). Uses `translate` so it composes with the element's own transform, and
+ * sets `data-dragging` while held.
  */
 export const drag: Action<HTMLElement, boolean | undefined> = (node, enabled = true) => {
 	if (!enabled) return;
@@ -104,7 +101,6 @@ export const drag: Action<HTMLElement, boolean | undefined> = (node, enabled = t
 			top: y - (r.top - area.top),
 			bottom: y + (area.bottom - r.bottom)
 		};
-		node.style.zIndex = String(++topLayer);
 		node.setAttribute('data-dragging', '');
 	}
 

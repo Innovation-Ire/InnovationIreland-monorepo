@@ -2,9 +2,8 @@
 	import type { Snippet } from 'svelte';
 	import { drag, tilt } from '$lib/motion';
 
-	/* A die-cut laptop sticker: thick white border, slight angle, lifts and
-	   tilts toward the pointer like it's half peeled off. `draggable` ones can be
-	   peeled off and stuck somewhere else. */
+	/* A die-cut laptop sticker: thick white border, slight angle, tilts toward the
+	   pointer. `draggable` ones can be peeled off and moved. */
 	let {
 		color = 'var(--orange)',
 		ink = '#111',
@@ -71,13 +70,10 @@
 	}
 
 	.draggable {
-		position: relative;
-		z-index: 3;
 		cursor: grab;
 		touch-action: none;
 	}
 
-	/* picked up: straightens a little, lifts higher, casts a longer shadow */
 	.draggable:global([data-dragging]) {
 		cursor: grabbing;
 		box-shadow:

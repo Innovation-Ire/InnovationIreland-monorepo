@@ -3,13 +3,12 @@
 	import Button from '../Button.svelte';
 	import Photo from '../Photo.svelte';
 	import Sticker from '../Sticker.svelte';
-	import Tape from '../Tape.svelte';
 	import { photos } from '$lib/data/photos';
 	import { tilt } from '$lib/motion';
 </script>
 
 <section class="wrap section story">
-	<div class="prints">
+	<div class="prints" data-drag-area>
 		<figure use:tilt={5}>
 			<Photo photo={photos.dayOneHeadford} sizes="(max-width: 760px) 65vw, 400px" />
 			<figcaption>Day one</figcaption>
@@ -18,10 +17,9 @@
 			<Photo photo={photos.vexSecondPlace} sizes="(max-width: 760px) 65vw, 400px" />
 			<figcaption>Second place at VEX Robotics</figcaption>
 		</figure>
-		<div class="sticker"><Sticker rotate={-6} color="#ffda58">Co. Galway</Sticker></div>
+		<div class="sticker"><Sticker draggable rotate={-6} color="#ffda58">Co. Galway</Sticker></div>
 	</div>
 	<div>
-		<Tape text="Our story" rotate={-1.5} />
 		<h2>One room.<br />One plug socket.</h2>
 		<p class="lede">
 			When our school robotics team shut down, we crossed the road and asked Moyne Villa
