@@ -2,7 +2,7 @@
 	import Button from './Button.svelte';
 	import { upcomingEvents } from '$lib/data/events';
 	import { links } from '$lib/data/site';
-	import { reveal, tilt } from '$lib/motion';
+	import { reveal } from '$lib/motion';
 
 	let { detailed = false }: { detailed?: boolean } = $props();
 
@@ -19,7 +19,7 @@
 <ol class="events">
 	{#each upcomingEvents as ev, i (ev.name)}
 		<li use:reveal={i}>
-			<article class="ticket" class:first={i === 0} use:tilt={3}>
+			<article class="ticket" class:first={i === 0}>
 				<div class="main">
 					{#if i === 0}<span class="badge">Next up</span>{/if}
 					<h3>{ev.name}</h3>
@@ -110,7 +110,6 @@
 				no-repeat,
 			radial-gradient(circle var(--notch) at calc(100% - 15rem) 100%, #0000 98%, #000) bottom /
 				100% 51% no-repeat;
-		transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
 		transition: transform 0.4s var(--ease);
 	}
 

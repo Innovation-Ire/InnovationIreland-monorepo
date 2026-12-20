@@ -2,13 +2,13 @@
 	import IrelandMap from './IrelandMap.svelte';
 	import { communities } from '$lib/data/communities';
 	import { links } from '$lib/data/site';
-	import { reveal, tilt } from '$lib/motion';
+	import { reveal } from '$lib/motion';
 </script>
 
 <ul class="cards">
 	{#each communities as c, i (c.id)}
 		<li use:reveal={i}>
-			<a class="card" href="{links.join}?community={c.id}" use:tilt={6}>
+			<a class="card" href="{links.join}?community={c.id}">
 				<span class="locator"><IrelandMap mini tone="light" highlight={c.id} /></span>
 				<span class="county">{c.county}</span>
 				<span class="name">{c.name}</span>
@@ -19,7 +19,7 @@
 		</li>
 	{/each}
 	<li use:reveal={communities.length}>
-		<a class="card start" href={links.startCommunity} use:tilt={6}>
+		<a class="card start" href={links.startCommunity}>
 			<span class="plus" aria-hidden="true">+</span>
 			<span class="county">Your town</span>
 			<span class="name">Nothing near you?</span>
@@ -51,7 +51,6 @@
 		border: 1px solid var(--line);
 		border-radius: 16px;
 		text-decoration: none;
-		transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
 		transition:
 			transform 0.35s var(--ease),
 			border-color 0.2s,
