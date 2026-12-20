@@ -54,7 +54,7 @@ export const partners: Partner[] = [
 	{
 		name: 'Hoplite',
 		kind: 'Supporter',
-		href: 'https://hoplite.sh/',
+		href: 'https://hoplite.com/',
 		logo: '/img/partners/hoplite.svg'
 	}
 ];
