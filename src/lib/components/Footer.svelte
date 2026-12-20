@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { nav, links } from '$lib/data/site';
 	import { openConsent } from '$lib/analytics';
+	import markSrcset from '$lib/assets/brand/mark.png?w=24;48;72;96&format=png&as=srcset';
+	import mark from '$lib/assets/brand/mark.png?w=96&format=png';
 
 	const year = new Date().getFullYear();
 </script>
@@ -10,7 +12,7 @@
 		<div class="top">
 			<div class="brand">
 				<a class="logo" href="/" aria-label="Innovation Ireland home">
-					<enhanced:img src="$lib/assets/brand/mark.png?w=72;48;24" sizes="24px" alt="" />
+					<img src={mark} srcset={markSrcset} sizes="24px" width="24" height="42" alt="" />
 					<span aria-hidden="true">Innovation<br />Ireland</span>
 				</a>
 				<p>A nonprofit community run by young people across Ireland.</p>
