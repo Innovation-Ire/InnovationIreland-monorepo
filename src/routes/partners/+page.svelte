@@ -23,9 +23,6 @@
 	lede="We’re run by young people across Ireland. Help our local communities and events with equipment, venues, mentoring or funding."
 >
 	<Button href={links.becomePartner} size="lg" variant="secondary">Become a partner</Button>
-	<Button href={links.sponsorship} size="lg" variant="outline" target="_blank" rel="noreferrer">
-		Why partner with us (PDF)
-	</Button>
 </PageHero>
 
 <section class="section tint">
