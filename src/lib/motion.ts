@@ -71,6 +71,70 @@ export const scrollProgress: Action<HTMLElement> = (node) => {
 	};
 };
 
+/* shared so the last sticker picked up always lands on top of the others */
+let topLayer = 10;
+
+/**
+ * Lets the pointer pick an element up and move it around inside the nearest
+ * `[data-drag-area]` (or its positioned parent). Moves with `translate`, so it never
+ * fights the element's own transform. Sets `data-dragging` while held.
+ */
+export const drag: Action<HTMLElement, boolean | undefined> = (node, enabled = true) => {
+	if (!enabled) return;
+	let startX = 0;
+	let startY = 0;
+	let x = 0;
+	let y = 0;
+	let bounds = { left: 0, right: 0, top: 0, bottom: 0 };
+
+	function down(e: PointerEvent) {
+		if (e.button !== 0) return;
+		e.preventDefault();
+		node.setPointerCapture(e.pointerId);
+		startX = e.clientX - x;
+		startY = e.clientY - y;
+		const area = (
+			node.closest('[data-drag-area]') ?? node.offsetParent ?? document.body
+		).getBoundingClientRect();
+		const r = node.getBoundingClientRect();
+		// how far it can travel from where it is now before leaving the parent
+		bounds = {
+			left: x - (r.left - area.left),
+			right: x + (area.right - r.right),
+			top: y - (r.top - area.top),
+			bottom: y + (area.bottom - r.bottom)
+		};
+		node.style.zIndex = String(++topLayer);
+		node.setAttribute('data-dragging', '');
+	}
+
+	function move(e: PointerEvent) {
+		if (!node.hasPointerCapture(e.pointerId)) return;
+		x = Math.min(bounds.right, Math.max(bounds.left, e.clientX - startX));
+		y = Math.min(bounds.bottom, Math.max(bounds.top, e.clientY - startY));
+		node.style.translate = `${x}px ${y}px`;
+	}
+
+	function up(e: PointerEvent) {
+		if (node.hasPointerCapture(e.pointerId)) node.releasePointerCapture(e.pointerId);
+		node.removeAttribute('data-dragging');
+	}
+
+	node.addEventListener('pointerdown', down);
+	node.addEventListener('pointermove', move);
+	node.addEventListener('pointerup', up);
+	node.addEventListener('pointercancel', up);
+
+	return {
+		destroy() {
+			node.removeEventListener('pointerdown', down);
+			node.removeEventListener('pointermove', move);
+			node.removeEventListener('pointerup', up);
+			node.removeEventListener('pointercancel', up);
+		}
+	};
+};
+
 /** Pointer-driven 3D tilt. Sets `--rx`/`--ry` in degrees; the element's CSS applies them. */
 export const tilt: Action<HTMLElement, number | undefined> = (node, max = 8) => {
 	if (reducedMotion()) return;

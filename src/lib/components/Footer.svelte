@@ -9,9 +9,9 @@
 	<div class="wrap">
 		<div class="top">
 			<div class="brand">
-				<a class="logo" href="/">
-					<img src="/apple-touch-icon.png" width="36" height="36" alt="" />
-					<span>Innovation Ireland</span>
+				<a class="logo" href="/" aria-label="Innovation Ireland home">
+					<enhanced:img src="$lib/assets/brand/mark.png?w=72;48;24" sizes="24px" alt="" />
+					<span aria-hidden="true">Innovation<br />Ireland</span>
 				</a>
 				<p>A nonprofit community run by young people across Ireland.</p>
 				<a class="email" href={links.contact}>{links.contactEmail}</a>
@@ -68,16 +68,18 @@
 	.logo {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.65rem;
-		font-weight: 800;
-		font-size: 1.15rem;
-		letter-spacing: -0.03em;
+		gap: 0.45rem;
+		font-weight: 850;
+		font-size: 1.35rem;
+		line-height: 0.84;
+		letter-spacing: -0.057em;
 		text-decoration: none;
-		margin-bottom: 1rem;
+		margin-bottom: 1.25rem;
 	}
 
-	.logo img {
-		border-radius: 8px;
+	.logo :global(img) {
+		width: 24px;
+		height: auto;
 	}
 
 	.brand p {

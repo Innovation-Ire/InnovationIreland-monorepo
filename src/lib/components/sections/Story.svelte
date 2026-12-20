@@ -3,6 +3,7 @@
 	import Button from '../Button.svelte';
 	import Photo from '../Photo.svelte';
 	import Sticker from '../Sticker.svelte';
+	import Tape from '../Tape.svelte';
 	import { photos } from '$lib/data/photos';
 	import { tilt } from '$lib/motion';
 </script>
@@ -20,6 +21,7 @@
 		<div class="sticker"><Sticker rotate={-6} color="#ffda58">Co. Galway</Sticker></div>
 	</div>
 	<div>
+		<Tape text="Our story" rotate={-1.5} />
 		<h2>One room.<br />One plug socket.</h2>
 		<p class="lede">
 			When our school robotics team shut down, we crossed the road and asked Moyne Villa
@@ -92,6 +94,28 @@
 
 	figure:hover {
 		z-index: 1;
+	}
+
+	/* corners taped down diagonally, like a scrapbook page */
+	figure::before {
+		content: '';
+		position: absolute;
+		z-index: 1;
+		top: 1%;
+		left: -6%;
+		width: 22%;
+		height: 9%;
+		rotate: -40deg;
+		background: #94dabaad;
+		clip-path: polygon(0 0, 100% 0, 99% 17%, 100% 25%, 98% 48%, 100% 64%, 99% 82%, 100% 100%, 0 100%, 1% 81%, 0 70%, 2% 53%, 0 36%, 1% 22%);
+	}
+
+	figure + figure::before {
+		top: auto;
+		left: auto;
+		bottom: 2%;
+		right: -6%;
+		background: #ffb47bb8;
 	}
 
 	figure :global(img) {
