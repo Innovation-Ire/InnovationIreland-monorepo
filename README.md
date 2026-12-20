@@ -18,7 +18,7 @@ src/
   app.css                     design tokens, DM Sans, layout helpers, reveal animation
   app.html                    font (Schibsted Grotesk)
   lib/
-    motion.ts                 reveal / scrollProgress / tilt actions
+    motion.ts                 reveal / scrollProgress actions
     analytics.ts              PostHog, only after consent
     data/                     content arrays, plus ireland-dots.ts (generated map grid)
     components/
@@ -45,6 +45,7 @@ src/
 - Buttons are flat, solid colour with a solid darker edge underneath, and they press down
   into that edge when clicked. No gradients, highlights or glows. Variants: `primary`,
   `secondary`, `outline`.
+- Tilted photo prints straighten flat on hover (2D). No 3D tilt toward the pointer.
 - The analytics prompt is a small corner card, never a page-wide banner.
 
 ## Motion
@@ -55,7 +56,6 @@ All of it is switched off under `prefers-reduced-motion`.
 | --- | --- |
 | `use:reveal={i}` | fades and slides an element in once, staggered by `i` |
 | `use:scrollProgress` | writes `--p` (0 → 1) as the element crosses the viewport; CSS does the rest |
-| `use:tilt={deg}` | pointer-driven 3D tilt via `--rx` / `--ry` |
 | `Album` | shuffleable photo prints open a full-size gallery with arrow-key and swipe navigation |
 | `IrelandMap` | spring-animated pixels; in linked mode the town labels and join links highlight each other |
 | `ScrollText` | words light up one after another while scrolling |

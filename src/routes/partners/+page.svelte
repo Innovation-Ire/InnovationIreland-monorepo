@@ -6,7 +6,7 @@
 	import { partnerAsks } from '$lib/data/partners';
 	import { photos } from '$lib/data/photos';
 	import { links } from '$lib/data/site';
-	import { reveal, tilt } from '$lib/motion';
+	import { reveal } from '$lib/motion';
 	import Photo from '$lib/components/Photo.svelte';
 </script>
 
@@ -39,7 +39,7 @@
 			</ol>
 		</div>
 		<figure use:reveal={1}>
-			<div class="photo" use:tilt={6}>
+			<div class="photo">
 				<Photo photo={photos.iseSponsorship} sizes="(max-width: 820px) 100vw, 600px" />
 			</div>
 			<figcaption>ISE, backing the Galway opening day.</figcaption>
@@ -95,8 +95,6 @@
 	.photo {
 		border-radius: var(--radius);
 		overflow: hidden;
-		transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-		transition: transform 0.35s var(--ease);
 	}
 
 	.photo :global(img) {

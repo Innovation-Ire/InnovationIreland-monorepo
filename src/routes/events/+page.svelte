@@ -6,7 +6,7 @@
 	import Cta from '$lib/components/sections/Cta.svelte';
 	import { pastEvents } from '$lib/data/events';
 	import { photos } from '$lib/data/photos';
-	import { reveal, tilt } from '$lib/motion';
+	import { reveal } from '$lib/motion';
 	import Photo from '$lib/components/Photo.svelte';
 </script>
 
@@ -43,7 +43,7 @@
 		<ul class="past">
 			{#each pastEvents as ev, i (ev.photo)}
 				<li use:reveal={i}>
-					<div class="photo" use:tilt={6}>
+					<div class="photo">
 						<Photo photo={photos[ev.photo]} sizes="(max-width: 900px) 50vw, 300px" />
 					</div>
 					<p><strong>{ev.title}</strong> <span>{ev.place}</span></p>
@@ -115,8 +115,6 @@
 	.photo {
 		border-radius: var(--radius);
 		overflow: hidden;
-		transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-		transition: transform 0.35s var(--ease);
 	}
 
 	.photo :global(img) {

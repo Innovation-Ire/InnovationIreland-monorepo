@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { projects } from '$lib/data/projects';
 	import { photos } from '$lib/data/photos';
-	import { reveal, tilt } from '$lib/motion';
+	import { reveal } from '$lib/motion';
 	import Photo from './Photo.svelte';
 
 	let { limit = undefined }: { limit?: number } = $props();
@@ -14,7 +14,7 @@
 <ul class="wall" class:preview={!!limit}>
 	{#each shown as p, i (p.name)}
 		<li class="item" use:reveal={i % 3} style:--a="{angles[i % angles.length]}deg">
-			<figure class="print" use:tilt={8}>
+			<figure class="print">
 				<div class="photo">
 					<Photo photo={photos[p.photo]} sizes="(max-width: 560px) 90vw, (max-width: 860px) 50vw, 400px" />
 				</div>
@@ -61,12 +61,12 @@
 		box-shadow:
 			0 0 0 1px rgba(0, 0, 0, 0.05),
 			0 14px 28px -16px rgba(0, 0, 0, 0.4);
-		transform: perspective(900px) rotate(var(--a)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+		transform: rotate(var(--a));
 		transition: transform 0.4s var(--ease);
 	}
 
 	.print:hover {
-		transform: perspective(900px) rotate(0deg) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.02);
+		transform: rotate(0deg) scale(1.02);
 	}
 
 	.photo {

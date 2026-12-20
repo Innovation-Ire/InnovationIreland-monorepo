@@ -5,7 +5,7 @@
 	import Cta from '$lib/components/sections/Cta.svelte';
 	import { timeline } from '$lib/data/site';
 	import { photos } from '$lib/data/photos';
-	import { reveal, scrollProgress, tilt } from '$lib/motion';
+	import { reveal, scrollProgress } from '$lib/motion';
 	import Photo from '$lib/components/Photo.svelte';
 </script>
 
@@ -50,13 +50,13 @@
 
 	<div class="wrap photos">
 		<figure use:reveal>
-			<div class="photo" use:tilt={6}>
+			<div class="photo">
 				<Photo photo={photos.dayOneBuilding} sizes="(max-width: 820px) 100vw, 520px" />
 			</div>
 			<figcaption>The first session.</figcaption>
 		</figure>
 		<figure use:reveal={1}>
-			<div class="photo" use:tilt={6}>
+			<div class="photo">
 				<Photo photo={photos.moyneVilla} sizes="(max-width: 820px) 100vw, 720px" />
 			</div>
 			<figcaption>Moyne Villa, the club that gave us a room.</figcaption>
@@ -200,8 +200,6 @@
 		height: clamp(240px, 30vw, 400px);
 		border-radius: var(--radius);
 		overflow: hidden;
-		transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-		transition: transform 0.35s var(--ease);
 	}
 
 	.photo :global(img) {

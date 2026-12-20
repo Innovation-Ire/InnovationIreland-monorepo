@@ -2,8 +2,7 @@
 	import Arrow from '../Arrow.svelte';
 	import Photo from '../Photo.svelte';
 	import { photos } from '$lib/data/photos';
-	import { tilt } from '$lib/motion';
-
+	
 	const prints = [
 		{ photo: photos.stripeYoungScientist, caption: 'Stripe Young Scientist' },
 		{ photo: photos.futurehackRoom, caption: 'Ideas at FutureHack' },
@@ -61,7 +60,6 @@
 			<button
 				type="button"
 				class="print"
-				use:tilt={12}
 				aria-haspopup="dialog"
 				aria-label="View photo: {print.caption}"
 				onclick={() => open(index)}
@@ -126,7 +124,7 @@
 		rotate: var(--angle);
 		border-radius: 3px;
 		box-shadow: 0 1px 4px #16291926, 0 12px 24px -8px #122c222b;
-		transition: rotate 0.35s var(--ease), transform 0.35s var(--ease);
+		transition: rotate 0.35s var(--ease), scale 0.35s var(--ease);
 		cursor: zoom-in;
 	}
 
@@ -191,7 +189,7 @@
 	.print:is(:hover, :focus-visible) {
 		z-index: 2;
 		rotate: 0deg;
-		transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.06);
+		scale: 1.06;
 	}
 
 	.shuffle {

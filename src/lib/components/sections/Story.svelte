@@ -3,16 +3,15 @@
 	import Button from '../Button.svelte';
 	import Photo from '../Photo.svelte';
 	import { photos } from '$lib/data/photos';
-	import { tilt } from '$lib/motion';
 </script>
 
 <section class="wrap section story">
 	<div class="prints">
-		<figure use:tilt={5}>
+		<figure>
 			<Photo photo={photos.dayOneHeadford} sizes="(max-width: 760px) 65vw, 400px" />
 			<figcaption>Day one</figcaption>
 		</figure>
-		<figure use:tilt={5}>
+		<figure>
 			<Photo photo={photos.vexSecondPlace} sizes="(max-width: 760px) 65vw, 400px" />
 			<figcaption>Second place at VEX Robotics</figcaption>
 		</figure>
@@ -78,7 +77,7 @@
 		border-radius: 4px;
 		box-shadow: 0 8px 25px #082d281c, 0 0 0 1px #082d280f;
 		rotate: -7deg;
-		transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+		transition: rotate 0.35s var(--ease);
 	}
 
 	figure + figure {
@@ -88,8 +87,10 @@
 		rotate: 6deg;
 	}
 
+	/* hovering a print straightens it */
 	figure:hover {
 		z-index: 1;
+		rotate: 0deg;
 	}
 
 	figure :global(img) {

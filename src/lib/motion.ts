@@ -70,36 +70,3 @@ export const scrollProgress: Action<HTMLElement> = (node) => {
 		}
 	};
 };
-
-/** Pointer-driven 3D tilt. Sets `--rx`/`--ry` in degrees; the element's CSS applies them. */
-export const tilt: Action<HTMLElement, number | undefined> = (node, max = 8) => {
-	if (reducedMotion()) return;
-
-	function move(e: PointerEvent) {
-		if (e.pointerType !== 'mouse') return;
-		const r = node.getBoundingClientRect();
-		const x = (e.clientX - r.left) / r.width - 0.5;
-		const y = (e.clientY - r.top) / r.height - 0.5;
-		node.style.setProperty('--rx', `${(-y * max).toFixed(2)}deg`);
-		node.style.setProperty('--ry', `${(x * max).toFixed(2)}deg`);
-		node.style.setProperty('--mx', `${((x + 0.5) * 100).toFixed(1)}%`);
-		node.style.setProperty('--my', `${((y + 0.5) * 100).toFixed(1)}%`);
-	}
-
-	function leave() {
-		node.style.setProperty('--rx', '0deg');
-		node.style.setProperty('--ry', '0deg');
-		node.style.removeProperty('--mx');
-		node.style.removeProperty('--my');
-	}
-
-	node.addEventListener('pointermove', move);
-	node.addEventListener('pointerleave', leave);
-
-	return {
-		destroy() {
-			node.removeEventListener('pointermove', move);
-			node.removeEventListener('pointerleave', leave);
-		}
-	};
-};
