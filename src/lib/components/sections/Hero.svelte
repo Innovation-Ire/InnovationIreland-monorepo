@@ -2,32 +2,19 @@
 	import Arrow from '../Arrow.svelte';
 	import Button from '../Button.svelte';
 	import Album from './Album.svelte';
-	import Sticker from '../Sticker.svelte';
-	import { links, memberCount } from '$lib/data/site';
-	import { communities } from '$lib/data/communities';
+	import { communityCount, links, memberCount } from '$lib/data/site';
 </script>
 
 <section class="hero" aria-labelledby="intro">
-	<div class="board" data-drag-area>
+	<div class="board">
 		<div class="copy">
-			<span class="peel free" aria-hidden="true">
-				<Sticker draggable rotate={8}>Free to join</Sticker>
-			</span>
-			<span class="peel led" aria-hidden="true">
-				<Sticker draggable shape="circle" color="#ffda58" rotate={-12}>Youth-led</Sticker>
-			</span>
 			<a class="members" href="#communities">
-				<span class="faces" aria-hidden="true">
-					{#each [0, 1, 2, 3] as index}
-						<span style:background-position-x="{index * 100 / 3}%"></span>
-					{/each}
-				</span>
-				<span><strong>{memberCount}</strong> members across <strong>{communities.length}</strong> communities</span>
+				<span><strong>{memberCount}</strong> members across <strong>{communityCount}</strong> communities</span>
 			</a>
 			<h1 id="intro">Ireland’s home for<br /><span>young builders.</span></h1>
 			<p>
 				Build projects, make friends and take part in hackathons
-				with our free, youth-led community across Ireland.
+				with our free community across Ireland. Built by teenagers, for teenagers.
 			</p>
 			<div class="actions">
 				<Button href={links.join} size="lg">Join the community <Arrow /></Button>
@@ -63,22 +50,6 @@
 		max-width: 100%;
 	}
 
-	/* stickers slapped on the board; visitors can peel them off and move them.
-	   No z-index here, so the sticker's own one stacks against the photos. */
-	.peel {
-		position: absolute;
-	}
-
-	.free {
-		top: -2.9rem;
-		right: 6%;
-	}
-
-	.led {
-		bottom: 2.6rem;
-		left: -4.5rem;
-	}
-
 	h1 {
 		font-size: min(6.5vw, 6.85rem);
 		font-weight: 850;
@@ -102,7 +73,7 @@
 		text-wrap: balance;
 	}
 
-	.actions, .members, .faces {
+	.actions, .members {
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -135,24 +106,6 @@
 		font-weight: 800;
 	}
 
-	.faces span {
-		width: 2.1rem;
-		aspect-ratio: 1;
-		border-radius: 50%;
-		background: #fff url('/img/members.webp') 0 center / 400% 100%;
-		border: 2px solid #fff;
-		box-shadow: 0 2px 2px #142e451f;
-		transition: transform 0.3s var(--ease);
-	}
-
-	.faces span + span {
-		margin-left: -0.52rem;
-	}
-
-	.members:hover .faces span:nth-child(odd) {
-		transform: translateY(-4px);
-	}
-
 	@media (max-width: 1010px) {
 		.hero {
 			margin-top: 68px;
@@ -167,10 +120,6 @@
 	}
 
 	@media (max-width: 900px) {
-		.peel {
-			display: none;
-		}
-
 		.board {
 			padding: 3.8rem 0 2rem;
 		}
@@ -193,10 +142,6 @@
 			font-size: clamp(0.75rem, 3.15vw, 0.9rem);
 			margin-bottom: 1.45rem;
 			gap: 0.55rem;
-		}
-
-		.faces span {
-			width: 1.75rem;
 		}
 
 		h1 {

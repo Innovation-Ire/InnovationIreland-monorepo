@@ -36,41 +36,35 @@
 </ul>
 
 <style>
+	/* one open row of logos, no boxes; wraps on narrow screens */
 	.logos {
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr));
-		background: #fff;
-		border: 1px solid var(--line);
-		border-radius: var(--radius);
-		overflow: hidden;
-	}
-
-	/* inner rules drawn per tile; the outer ones overlap the list border and are clipped */
-	li {
 		display: flex;
-		margin: 0 -1px -1px 0;
-		border-right: 1px solid var(--line);
-		border-bottom: 1px solid var(--line);
+		flex-wrap: wrap;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 2.5rem 1.5rem;
 	}
 
 	.tile {
 		display: flex;
 		flex-direction: column;
-		width: 100%;
+		align-items: center;
+		gap: 0.85rem;
+		max-width: 8rem;
+		text-align: center;
 		text-decoration: none;
 	}
 
 	.frame {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr);
 		place-items: center;
-		height: 120px;
-		padding: 1.5rem;
+		height: 56px;
 	}
 
+	/* fixed box so logos without an intrinsic size (some SVGs) still show */
 	img {
-		max-height: 52px;
-		max-width: 100%;
+		width: 110px;
+		height: 52px;
 		object-fit: contain;
 		filter: grayscale(1);
 		opacity: 0.75;
@@ -94,7 +88,6 @@
 		display: flex;
 		flex-direction: column;
 		gap: 0.15rem;
-		padding: 0 1.25rem 1.25rem;
 	}
 
 	.name {
@@ -105,5 +98,16 @@
 	.kind {
 		font-size: 0.85rem;
 		color: var(--ink-3);
+	}
+
+	@media (max-width: 600px) {
+		.logos {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.tile {
+			max-width: none;
+		}
 	}
 </style>

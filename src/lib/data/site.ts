@@ -42,12 +42,13 @@ export const links = {
 	contactEmail
 };
 
-export const memberCount = '100+';
+export const memberCount = '300+';
+export const communityCount = 5;
 
 export const timeline = [
 	{ step: 'Robotics team shut down', note: '' },
 	{ step: 'Crossed the road', note: null },
 	{ step: 'Moyne Villa clubhouse', note: 'one room, one plug socket' },
 	{ step: 'Started building', note: 'weekly meetings' },
-	{ step: '100+ young people', note: '' }
+	{ step: `${memberCount} young people`, note: '' }
 ];

@@ -13,7 +13,7 @@
 					<enhanced:img src="$lib/assets/brand/mark.png?w=72;48;24" sizes="24px" alt="" />
 					<span aria-hidden="true">Innovation<br />Ireland</span>
 				</a>
-				<p>A nonprofit community run by young people across Ireland.</p>
+				<p>A nonprofit community for young people, run by young people across Ireland.</p>
 				<a class="email" href={links.contact}>{links.contactEmail}</a>
 			</div>
 
@@ -48,7 +48,7 @@
 
 		<div class="bottom">
 			<span>© {year} Innovation Ireland</span>
-			<span>Nonprofit · Headford, Co. Galway</span>
+			<span>Nonprofit · Ireland</span>
 		</div>
 	</div>
 </footer>

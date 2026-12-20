@@ -22,7 +22,7 @@ src/
     analytics.ts              PostHog, only after consent
     data/                     content arrays, plus ireland-dots.ts (generated map grid)
     components/
-      Nav  Footer  Button  Sticker  PageHero  ConsentToast
+      Nav  Footer  Button  PageHero  ConsentToast
       IrelandMap              interactive pixel map (`tone` dark/light, `mini` locator mode)
       CommunityCards  EventList  ProjectWall  PartnerLogos  ScrollText
       sections/               Hero, Supporters, Album, Story, PhotoRail, Cta
@@ -32,12 +32,14 @@ src/
 ## Design rules
 
 - White page, near-black ink, Irish flag green `--green` as the main colour, orange
-  `--orange` and yellow only for stickers and small accents.
+  `--orange` and yellow only for small accents.
 - Use real community photography and original brand assets throughout the site. No AI-generated artwork.
 - Interior page headers are full-bleed flag green on graph-paper grid lines (`.green.grid-lines`);
   tinted sections use the same grid, faintly.
 - No cream backgrounds, no italic or underlined words for emphasis, no handwriting fonts.
-- Craft comes from real objects: photo prints with white borders, die-cut stickers,
+- The Paper file "Innovation Ireland" is the source of truth for copy and layout; keep the
+  site matching it.
+- Craft comes from real objects: photo prints with white borders,
   event tickets with a tear-off stub. Use real photos (`src/lib/data/photos.ts`) wherever
   possible.
 - Buttons are flat, solid colour with a solid darker edge underneath, and they press down
@@ -54,9 +56,6 @@ All of it is switched off under `prefers-reduced-motion`.
 | `use:reveal={i}` | fades and slides an element in once, staggered by `i` |
 | `use:scrollProgress` | writes `--p` (0 → 1) as the element crosses the viewport; CSS does the rest |
 | `use:tilt={deg}` | pointer-driven 3D tilt via `--rx` / `--ry` |
-| `use:drag` | pick an element up and move it inside the nearest `[data-drag-area]` |
-| `Sticker draggable` | a sticker visitors can peel off and stick elsewhere (hero, join banner) |
-| `Tape` | label-maker tape section label; its letters punch in once when scrolled into view |
 | `Album` | shuffleable photo prints open a full-size gallery with arrow-key and swipe navigation |
 | `IrelandMap` | spring-animated pixels; in linked mode the town labels and join links highlight each other |
 | `ScrollText` | words light up one after another while scrolling |
