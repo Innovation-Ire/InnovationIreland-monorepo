@@ -43,7 +43,7 @@
 				<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
 					<path d="M20 5a5.4 5.4 0 0 0-8 1 5.4 5.4 0 0 0-8-1c-2.5 2.6-2.4 6 .1 8.5L12 21l7.9-7.5C22.4 11 22.5 7.6 20 5Z"/>
 				</svg>
-				Donate
+				Support
 			</a>
 			<Button href={links.join} size="md">Join us <Arrow /></Button>
 		</div>
@@ -69,7 +69,7 @@
 					{link.label}
 				</a>
 			{/each}
-			<a href={links.donate}>Donate</a>
+			<a href={links.donate}>Support</a>
 			<div class="panel-cta"><Button href={links.join}>Join us</Button></div>
 		</div>
 	</div>

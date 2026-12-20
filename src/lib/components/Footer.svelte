@@ -32,7 +32,7 @@
 						<li><a href={links.join}>Join a community</a></li>
 						<li><a href={links.startCommunity}>Start a community</a></li>
 						<li><a href={links.partner}>Partner with us</a></li>
-						<li><a href={links.donate}>Donate</a></li>
+						<li><a href={links.donate}>Support us</a></li>
 					</ul>
 				</div>
 				<div>
