@@ -4,6 +4,9 @@
 	import Arrow from './Arrow.svelte';
 	import Button from './Button.svelte';
 	import { nav, links } from '$lib/data/site';
+	// lossless PNGs resized from the full-res mark; AVIF/WebP re-encoding blurs the chrome highlights
+	import markSrcset from '$lib/assets/brand/mark.png?w=22;26;44;52;66;78;104&format=png&as=srcset';
+	import mark from '$lib/assets/brand/mark.png?w=104&format=png';
 
 	let open = $state(false);
 	let toggle: HTMLButtonElement;
@@ -26,7 +29,14 @@
 <header class="nav" class:home>
 	<div class="wrap bar">
 		<a class="brand" href="/" aria-label="Innovation Ireland home">
-			<enhanced:img src="$lib/assets/brand/mark.png?w=78;52;26" sizes="26px" alt="" />
+			<img
+				src={mark}
+				srcset={markSrcset}
+				sizes="(max-width: 1010px) 22px, 26px"
+				width="26"
+				height="46"
+				alt=""
+			/>
 			<span aria-hidden="true">Innovation<br />Ireland</span>
 		</a>
 
