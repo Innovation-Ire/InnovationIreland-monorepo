@@ -8,7 +8,7 @@
 	import { links } from '$lib/data/site';
 	import { reveal } from '$lib/motion';
 	import Photo from '$lib/components/Photo.svelte';
-	import PhotoFan from '$lib/components/PhotoFan.svelte';
+	import PartnerPass from '$lib/components/PartnerPass.svelte';
 </script>
 
 <svelte:head>
@@ -25,14 +25,7 @@
 >
 	<Button href={links.becomePartner} size="lg" variant="secondary">Become a partner</Button>
 	{#snippet aside()}
-		<PhotoFan
-			label="Events our partners have backed"
-			cards={[
-				{ photo: photos.futurehackGroup, label: 'PorterShed' },
-				{ photo: photos.elevenlabsHackathon, label: 'ElevenLabs' },
-				{ photo: photos.hackclubHackathon, label: 'Hack Club' }
-			]}
-		/>
+		<PartnerPass />
 	{/snippet}
 </PageHero>
 
