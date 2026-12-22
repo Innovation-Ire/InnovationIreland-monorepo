@@ -8,6 +8,7 @@
 	import { links } from '$lib/data/site';
 	import { reveal } from '$lib/motion';
 	import Photo from '$lib/components/Photo.svelte';
+	import PartnerPass from '$lib/components/PartnerPass.svelte';
 </script>
 
 <svelte:head>
@@ -23,6 +24,9 @@
 	lede="We’re run by young people across Ireland. Help our local communities and events with equipment, venues, mentoring or funding."
 >
 	<Button href={links.becomePartner} size="lg" variant="secondary">Become a partner</Button>
+	{#snippet aside()}
+		<PartnerPass />
+	{/snippet}
 </PageHero>
 
 <section class="section tint">

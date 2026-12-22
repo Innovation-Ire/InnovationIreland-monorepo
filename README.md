@@ -89,33 +89,44 @@ the resized copies are made.
 (the older photo gallery). When an upcoming event finishes, move it into `recentEvents`
 with its date and a line about how it went. `npm run add-event` handles the other two lists.
 
-## Join form
+## Forms
 
-`/join` is a real form. Submissions are checked on the server, then emailed to the team
-through [Resend](https://resend.com) when these are set in Vercel (Project → Settings →
-Environment Variables):
+There are two forms, both checked on the server and then emailed to the team through
+[Resend](https://resend.com):
+
+- `/join`: the quick sign-up (first name, age, email, county, which community).
+- `/start-a-community`: the longer application for starting a new community (about you,
+  where it would be and who would come, and your plans).
+
+Sending code lives in `src/lib/server/` (`mail.ts` sends, `join.ts` and `start.ts` check
+the answers and write the email). Each email's reply-to is the person who filled in the
+form, so pressing reply in your inbox answers them directly.
+
+Set these in Vercel (Project → Settings → Environment Variables), then redeploy. A copy for
+running locally is in `.env.example`.
 
 | Variable | Required | What it is |
 | --- | --- | --- |
-| `RESEND_API_KEY` | yes | API key from Resend |
-| `JOIN_TO_EMAIL` | no | where sign-ups go, defaults to team@innovationireland.org |
-| `JOIN_FROM_EMAIL` | no | sender, defaults to `Innovation Ireland <onboarding@resend.dev>` |
+| `RESEND_API_KEY` | yes | API key from Resend (sending access is enough) |
+| `FORMS_TO_EMAIL` | no | inbox both forms go to, defaults to team@innovationireland.org |
+| `FORMS_FROM_EMAIL` | no | sender, defaults to `Innovation Ireland <onboarding@resend.dev>` |
 
-Resend's default sender only delivers to the email the Resend account was created with, so
-either sign up to Resend with team@innovationireland.org, or verify innovationireland.org in
-Resend and set `JOIN_FROM_EMAIL` to something like `Innovation Ireland <join@innovationireland.org>`.
+The older `JOIN_TO_EMAIL` and `JOIN_FROM_EMAIL` names still work.
 
-Without a key (or if sending fails), the form still works: the visitor gets a "Send my
-details" button that opens an email to the team with everything already filled in.
+Resend's default `onboarding@resend.dev` sender only delivers to the email the Resend account
+was created with. To send to anyone, verify innovationireland.org in Resend (Domains → Add
+domain, then add the DNS records it shows) and set `FORMS_FROM_EMAIL` to something like
+`Innovation Ireland <forms@innovationireland.org>`.
 
-"Start a community" buttons open an email to the team with a short template, built by
-`mailto()` in `src/lib/data/site.ts`.
+Without a key (or if sending fails), both forms still work: the visitor gets an "Open email"
+button that opens an email to the team with their answers already filled in. Failed sends
+are logged in Vercel's function logs.
 
 ## Content still to come
 
 Everything below is deliberately unfinished rather than invented. Search for `TODO`.
 
-- `RESEND_API_KEY` in Vercel so join sign-ups arrive automatically (see "Join form")
+- `RESEND_API_KEY` in Vercel so both forms arrive automatically (see "Forms")
 - Socials and nonprofit registration details (`Footer.svelte`)
 - Community descriptions written by the people who run each community
 - Real member projects: name, builder, one-sentence description, photo

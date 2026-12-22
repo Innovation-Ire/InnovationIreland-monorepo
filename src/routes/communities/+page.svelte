@@ -61,12 +61,12 @@
 
 <style>
 	.map-panel {
-		height: clamp(380px, 40vw, 540px);
+		height: clamp(475px, 50vw, 675px);
 	}
 
 	@media (max-width: 900px) {
 		.map-panel {
-			height: min(110vw, 480px);
+			height: min(137.5vw, 600px);
 			margin-inline: calc(var(--gutter) * -1);
 		}
 	}

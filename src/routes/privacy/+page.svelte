@@ -44,11 +44,12 @@
 
 		<h2>When you join</h2>
 		<p>
-			If you fill in the <a href="/join">join form</a>, we get your first name, email, age, where
-			you're based, which community you picked, and anything else you choose to tell us. It's
+			If you fill in the <a href="/join">join form</a>, we get your first name, age, email, county
+			and which community you picked. If you <a href="/start-a-community">apply to start a
+			community</a>, we also get the answers you give in that application. Both are
 			sent to the team by email (through Resend, the service we use to send it) and only used to
 			get in touch about Innovation Ireland. We don't add you to a mailing list without asking,
-			and we never share it. Email us any time to have it deleted.
+			and we never share them. Email us any time to have your details deleted.
 		</p>
 
 		<h2>Who to contact</h2>

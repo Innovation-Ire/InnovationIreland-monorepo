@@ -17,22 +17,9 @@ export function mailto(subject: string, body = '') {
 	return `mailto:${contactEmail}?${params.join('&')}`;
 }
 
-const startCommunityBody = `Hi Innovation Ireland,
-
-I'd like to start a community.
-
-My name:
-My age:
-Town / county:
-School (if any):
-Where we could meet (a room, a club, a library...):
-How many people might come:
-Anything else:
-`;
-
 export const links = {
 	join: '/join',
-	startCommunity: mailto('Starting an Innovation Ireland community', startCommunityBody),
+	startCommunity: '/start-a-community',
 	partner: '/partners',
 	becomePartner: mailto('Partnering with Innovation Ireland'),
 	donate: '/donate',

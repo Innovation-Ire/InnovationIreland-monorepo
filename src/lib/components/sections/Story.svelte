@@ -77,7 +77,6 @@
 		border-radius: 4px;
 		box-shadow: 0 8px 25px #082d281c, 0 0 0 1px #082d280f;
 		rotate: -7deg;
-		transition: rotate 0.35s var(--ease);
 	}
 
 	figure + figure {
@@ -85,12 +84,6 @@
 		bottom: 0;
 		left: 34%;
 		rotate: 6deg;
-	}
-
-	/* hovering a print straightens it */
-	figure:hover {
-		z-index: 1;
-		rotate: 0deg;
 	}
 
 	figure :global(img) {
