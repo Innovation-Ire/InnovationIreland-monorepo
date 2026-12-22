@@ -1,7 +1,7 @@
 import { fail } from '@sveltejs/kit';
-import { env } from '$env/dynamic/private';
-import { readJoinForm, validateJoin, sendJoinEmail, joinSubject, joinBody } from '$lib/server/join';
-import { links, mailto } from '$lib/data/site';
+import { readJoinForm, validateJoin, joinMail } from '$lib/server/join';
+import { mailConfig, sendMail } from '$lib/server/mail';
+import { mailto } from '$lib/data/site';
 import type { Actions } from './$types';
 
 export const actions: Actions = {
@@ -15,21 +15,11 @@ export const actions: Actions = {
 		const errors = validateJoin(values);
 		if (Object.keys(errors).length > 0) return fail(400, { values, errors });
 
-		const apiKey = env.RESEND_API_KEY;
-		if (apiKey) {
-			const sent = await sendJoinEmail(
-				values,
-				{
-					apiKey,
-					to: env.JOIN_TO_EMAIL || links.contactEmail,
-					from: env.JOIN_FROM_EMAIL || 'Innovation Ireland <onboarding@resend.dev>'
-				},
-				fetch
-			);
-			if (sent) return { sent: true, name: values.name };
-		}
+		const mail = joinMail(values);
+		const config = mailConfig();
+		if (config && (await sendMail(mail, config, fetch))) return { sent: true, name: values.name };
 
 		// no email service set up (or it failed): hand the visitor a ready-made email instead
-		return { sent: false, name: values.name, fallback: mailto(joinSubject(values), joinBody(values)) };
+		return { sent: false, name: values.name, fallback: mailto(mail.subject, mail.text) };
 	}
 };

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import PageHero from '$lib/components/PageHero.svelte';
 	import Button from '$lib/components/Button.svelte';
-	import Photo from '$lib/components/Photo.svelte';
+	import PhotoFan from '$lib/components/PhotoFan.svelte';
 	import { links } from '$lib/data/site';
 	import { photos } from '$lib/data/photos';
 
@@ -27,15 +27,7 @@
 >
 	<Button href="#donate" size="lg" variant="secondary">Support us</Button>
 	{#snippet aside()}
-		<!-- what support pays for; the cards fan apart on hover -->
-		<ul class="funds" aria-label="What your support pays for">
-			{#each funds as fund, i (fund.label)}
-				<li style:--o={i - 1}>
-					<Photo photo={fund.photo} alt="" sizes="(max-width: 860px) 140px, 220px" />
-					<span>{fund.label}</span>
-				</li>
-			{/each}
-		</ul>
+		<PhotoFan cards={funds} label="What your support pays for" />
 	{/snippet}
 </PageHero>
 
@@ -66,55 +58,6 @@
 </section>
 
 <style>
-	.funds {
-		--fan: 0.85;
-		position: relative;
-		height: clamp(280px, 26vw, 360px);
-	}
-
-	.funds:hover {
-		--fan: 1;
-	}
-
-	.funds li {
-		position: absolute;
-		left: 50%;
-		top: 50%;
-		width: clamp(150px, 13vw, 190px);
-		padding: 0.55rem 0.55rem 0.7rem;
-		background: #fff;
-		border-radius: 12px;
-		box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.45);
-		transform: translate(-50%, -50%) translateX(calc(var(--o) * var(--fan) * 100%))
-			translateY(calc(var(--o) * var(--o) * var(--fan) * 8%)) rotate(calc(var(--o) * var(--fan) * 9deg));
-		z-index: calc(2 - var(--o) * var(--o));
-		transition: transform 0.5s var(--ease);
-	}
-
-	.funds li:hover {
-		z-index: 3;
-	}
-
-	.funds :global(img) {
-		width: 100%;
-		aspect-ratio: 4 / 5;
-		object-fit: cover;
-		border-radius: 7px;
-	}
-
-	.funds span {
-		display: block;
-		margin-top: 0.5rem;
-		color: var(--ink);
-		font-size: 0.85rem;
-		font-weight: 700;
-	}
-
-	/* the middle card overlaps its left edge */
-	.funds li:last-child span {
-		text-align: right;
-	}
-
 	#donate {
 		scroll-margin-top: 80px;
 	}
@@ -151,14 +94,6 @@
 
 		iframe {
 			height: 1600px;
-		}
-
-		.funds {
-			height: 250px;
-		}
-
-		.funds li {
-			width: 130px;
 		}
 	}
 </style>

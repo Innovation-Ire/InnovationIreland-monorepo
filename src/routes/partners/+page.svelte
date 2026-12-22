@@ -8,6 +8,7 @@
 	import { links } from '$lib/data/site';
 	import { reveal } from '$lib/motion';
 	import Photo from '$lib/components/Photo.svelte';
+	import PhotoFan from '$lib/components/PhotoFan.svelte';
 </script>
 
 <svelte:head>
@@ -23,6 +24,16 @@
 	lede="We’re run by young people across Ireland. Help our local communities and events with equipment, venues, mentoring or funding."
 >
 	<Button href={links.becomePartner} size="lg" variant="secondary">Become a partner</Button>
+	{#snippet aside()}
+		<PhotoFan
+			label="Events our partners have backed"
+			cards={[
+				{ photo: photos.futurehackGroup, label: 'PorterShed' },
+				{ photo: photos.elevenlabsHackathon, label: 'ElevenLabs' },
+				{ photo: photos.hackclubHackathon, label: 'Hack Club' }
+			]}
+		/>
+	{/snippet}
 </PageHero>
 
 <section class="section tint">

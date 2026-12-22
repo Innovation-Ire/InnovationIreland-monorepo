@@ -1,0 +1,275 @@
+/* Shared by the join form and the start-a-community application. */
+
+.form {
+	display: grid;
+	gap: 1.25rem;
+}
+
+.form .row {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: 1.25rem;
+}
+
+.form .field {
+	display: grid;
+	gap: 0.4rem;
+	align-content: start;
+}
+
+.form .label {
+	font-weight: 700;
+	font-size: 0.95rem;
+}
+
+.form .hint {
+	font-size: 0.875rem;
+	color: var(--ink-3);
+	margin-top: -0.15rem;
+}
+
+.form .opt {
+	font-weight: 500;
+	color: var(--ink-3);
+	margin-left: 0.25rem;
+}
+
+.form input:not([type='checkbox']),
+.form select,
+.form textarea {
+	width: 100%;
+	min-width: 0;
+	min-height: 48px;
+	padding: 0.75rem 1rem;
+	border: 1.5px solid var(--ink-2);
+	border-bottom-width: 3px;
+	border-radius: var(--radius);
+	background: var(--surface);
+	font: inherit;
+	color: var(--ink);
+	caret-color: var(--green-ink);
+	color-scheme: light;
+	transition:
+		border-color 0.15s,
+		background-color 0.15s;
+}
+
+.form input::placeholder,
+.form textarea::placeholder {
+	color: var(--ink-3);
+	opacity: 1;
+}
+
+.form input:not([type='checkbox']):hover,
+.form select:hover,
+.form textarea:hover {
+	background: var(--bg);
+	border-color: var(--ink);
+}
+
+.form textarea {
+	resize: vertical;
+	min-height: 120px;
+	line-height: 1.6;
+}
+
+.form input:focus,
+.form select:focus,
+.form textarea:focus {
+	outline: 2px solid var(--green-ink);
+	outline-offset: 3px;
+	border-color: var(--green-ink);
+	background: var(--bg);
+}
+
+.form .select-control {
+	position: relative;
+	min-width: 0;
+}
+
+.form select {
+	appearance: none;
+	padding-right: 3rem;
+	cursor: pointer;
+}
+
+.form select:invalid {
+	color: var(--ink-2);
+}
+
+.form .select-control svg {
+	position: absolute;
+	top: 50%;
+	right: 1rem;
+	width: 20px;
+	height: 20px;
+	margin-top: -10px;
+	stroke: var(--green-ink);
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	pointer-events: none;
+}
+
+@supports (appearance: base-select) {
+	.form select,
+	.form select::picker(select) {
+		appearance: base-select;
+	}
+
+	.form select::picker-icon {
+		display: none;
+	}
+
+	.form select::picker(select) {
+		margin-top: 8px;
+		padding: 4px;
+		max-height: 320px;
+		border: 1.5px solid var(--ink);
+		border-bottom-width: 3px;
+		border-radius: var(--radius);
+		background: var(--bg);
+		color: var(--ink);
+		font: inherit;
+	}
+
+	.form option {
+		min-height: 44px;
+		padding: 0.75rem;
+		border-radius: 4px;
+		cursor: pointer;
+	}
+
+	.form option:disabled {
+		display: none;
+	}
+
+	.form option:hover,
+	.form option:focus {
+		background: var(--surface);
+		outline: none;
+	}
+
+	.form option:checked {
+		background: var(--green-deep);
+		color: #fff;
+	}
+}
+
+.form [aria-invalid='true'],
+.form [aria-invalid='true']:hover,
+.form [aria-invalid='true']:focus {
+	border-color: #b53a1f;
+	outline-color: #b53a1f;
+}
+
+.form .err {
+	color: #b53a1f;
+	font-size: 0.875rem;
+	font-weight: 600;
+}
+
+.form .check {
+	display: flex;
+	gap: 0.65rem;
+	align-items: flex-start;
+	font-weight: 600;
+	font-size: 0.95rem;
+}
+
+.form .check input {
+	width: 1.15rem;
+	height: 1.15rem;
+	margin-top: 0.15rem;
+	accent-color: var(--green);
+}
+
+.form .hp {
+	position: absolute;
+	left: -9999px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+.form fieldset {
+	display: grid;
+	gap: 1.25rem;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	min-width: 0;
+}
+
+.form fieldset + fieldset {
+	margin-top: 1.25rem;
+	padding-top: 2rem;
+	border-top: 1px solid var(--line);
+}
+
+.form legend {
+	float: left;
+	width: 100%;
+	margin-bottom: 0.25rem;
+	padding: 0;
+	font-size: var(--fs-h3);
+	font-weight: 800;
+	letter-spacing: -0.02em;
+}
+
+.form legend span {
+	display: block;
+	margin-top: 0.3rem;
+	font-size: 0.95rem;
+	font-weight: 500;
+	letter-spacing: 0;
+	color: var(--ink-2);
+}
+
+.form .submit {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem 1.25rem;
+	margin-top: 0.5rem;
+}
+
+.form-small {
+	margin: 0;
+	font-size: 0.875rem;
+	color: var(--ink-3);
+}
+
+.form-small a {
+	color: var(--green-ink);
+	font-weight: 600;
+}
+
+.form-result {
+	padding: 2rem;
+	border: 1.5px solid var(--line);
+	border-radius: 16px;
+}
+
+.form-result h2 {
+	margin-bottom: 1rem;
+}
+
+.form-result p {
+	color: var(--ink-2);
+	max-width: 46ch;
+}
+
+.form-result .form-small {
+	margin-top: 1.25rem;
+}
+
+@media (max-width: 520px) {
+	.form .row {
+		grid-template-columns: 1fr;
+	}
+
+	.form .submit .btn {
+		width: 100%;
+	}
+}
