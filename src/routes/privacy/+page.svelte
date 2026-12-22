@@ -44,12 +44,15 @@
 
 		<h2>When you join</h2>
 		<p>
-			If you fill in the <a href="/join">join form</a>, we get your first name, age, email, county
-			and which community you picked. If you <a href="/start-a-community">apply to start a
-			community</a>, we also get the answers you give in that application. Both are
-			sent to the team by email (through Resend, the service we use to send it) and only used to
-			get in touch about Innovation Ireland. We don't add you to a mailing list without asking,
-			and we never share them. Email us any time to have your details deleted.
+			To <a href="/join">register interest in a community</a>, you sign in to your Innovation
+			Ireland account. We use your first name, age, verified email, county and chosen community
+			to follow up. If you’re under 16 we also ask you to confirm a parent or guardian knows.
+			You can edit or withdraw your registration in your account.
+		</p>
+		<p>
+			If you <a href="/start-a-community">apply to start a community</a>, your answers go to
+			the team by email through Resend. We don’t add you to a mailing list without asking.
+			Email us any time to have your details deleted.
 		</p>
 
 		<h2>Who to contact</h2>

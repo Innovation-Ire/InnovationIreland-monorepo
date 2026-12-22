@@ -11,7 +11,7 @@ npm run check    # svelte-check (types + unused CSS)
 
 ## What's here
 
-No auth, no database, no admin — all content lives in typed arrays under `src/lib/data/`.
+Public content lives under `src/lib/data/`. The [account portal](portal/) uses Better Auth and Aurora PostgreSQL on AWS Ireland. After the portal is live, set `PUBLIC_PORTAL_ENABLED=true` on the main site to enable Join us registration, My account and the Turas entry. See [portal deployment and costs](docs/portal-plan.md) for Terraform, owner setup and organiser access.
 
 ```
 src/
@@ -91,16 +91,14 @@ with its date and a line about how it went. `npm run add-event` handles the othe
 
 ## Forms
 
-There are two forms, both checked on the server and then emailed to the team through
-[Resend](https://resend.com):
+Support us stays public at `/donate`. Join us goes to `/join`. With the portal enabled, this
+passes a valid community selection to the portal and requires a verified account before
+registration. Organisers follow up from Admin panel → Community interest. With the portal
+disabled, the page explains that registration has yet to open.
 
-- `/join`: the quick sign-up (first name, age, email, county, which community).
-- `/start-a-community`: the longer application for starting a new community (about you,
-  where it would be and who would come, and your plans).
-
-Sending code lives in `src/lib/server/` (`mail.ts` sends, `join.ts` and `start.ts` check
-the answers and write the email). Each email's reply-to is the person who filled in the
-form, so pressing reply in your inbox answers them directly.
+`/start-a-community` is a separate application to run a group. `src/lib/server/start.ts`
+validates the answers and `src/lib/server/mail.ts` sends them to the team through
+[Resend](https://resend.com). The reply-to address belongs to the applicant.
 
 Set these in Vercel (Project → Settings → Environment Variables), then redeploy. A copy for
 running locally is in `.env.example`.
@@ -108,17 +106,12 @@ running locally is in `.env.example`.
 | Variable | Required | What it is |
 | --- | --- | --- |
 | `RESEND_API_KEY` | yes | API key from Resend (sending access is enough) |
-| `FORMS_TO_EMAIL` | no | inbox both forms go to, defaults to team@innovationireland.org |
-| `FORMS_FROM_EMAIL` | no | sender, defaults to `Innovation Ireland <onboarding@resend.dev>` |
+| `FORMS_TO_EMAIL` | no | inbox for community organisers, defaults to team@innovationireland.org |
+| `FORMS_FROM_EMAIL` | no | sender on a domain verified in Resend |
 
 The older `JOIN_TO_EMAIL` and `JOIN_FROM_EMAIL` names still work.
 
-Resend's default `onboarding@resend.dev` sender only delivers to the email the Resend account
-was created with. To send to anyone, verify innovationireland.org in Resend (Domains → Add
-domain, then add the DNS records it shows) and set `FORMS_FROM_EMAIL` to something like
-`Innovation Ireland <forms@innovationireland.org>`.
-
-Without a key (or if sending fails), both forms still work: the visitor gets an "Open email"
+Without a key or if sending fails, the organiser applicant gets an "Open email"
 button that opens an email to the team with their answers already filled in. Failed sends
 are logged in Vercel's function logs.
 
@@ -126,7 +119,7 @@ are logged in Vercel's function logs.
 
 Everything below is deliberately unfinished rather than invented. Search for `TODO`.
 
-- `RESEND_API_KEY` in Vercel so both forms arrive automatically (see "Forms")
+- `RESEND_API_KEY` in Vercel for start-a-community applications
 - Socials and nonprofit registration details (`Footer.svelte`)
 - Community descriptions written by the people who run each community
 - Real member projects: name, builder, one-sentence description, photo

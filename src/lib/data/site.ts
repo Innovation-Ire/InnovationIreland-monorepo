@@ -1,11 +1,16 @@
+import { env } from '$env/dynamic/public';
+
 export type NavLink = { label: string; href: string };
+
+export const portal = env.PUBLIC_PORTAL_ENABLED === 'true' ? 'https://portal.innovationireland.org' : null;
 
 export const nav: NavLink[] = [
 	{ label: 'Communities', href: '/communities' },
 	{ label: 'Events', href: '/events' },
 	{ label: 'Projects', href: '/projects' },
 	{ label: 'Partners', href: '/partners' },
-	{ label: 'About', href: '/about' }
+	{ label: 'About', href: '/about' },
+	...(portal ? [{ label: 'My account', href: portal }] : [])
 ];
 
 const contactEmail = 'team@innovationireland.org';
