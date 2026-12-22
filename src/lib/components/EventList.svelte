@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Button from './Button.svelte';
 	import { upcomingEvents } from '$lib/data/events';
-	import { links } from '$lib/data/site';
+	import { links, portal } from '$lib/data/site';
 	import { reveal } from '$lib/motion';
 
 	let { detailed = false }: { detailed?: boolean } = $props();
@@ -9,13 +9,20 @@
 	const external = (href: string) => /^https?:/.test(href);
 </script>
 
-{#if upcomingEvents.length === 0}
+{#if portal}
+	<article class="turas" use:reveal>
+		<h3>Turas</h3>
+		<Button href={portal + '/events/turas'}>Open Turas</Button>
+	</article>
+{/if}
+
+{#if upcomingEvents.length === 0 && !portal}
 	<div class="empty" use:reveal>
 		<p class="empty-title">No upcoming events announced.</p>
 		<p>We're planning the next one. Join a community to hear about it first.</p>
 		<Button href={links.join} variant="outline">Join a community</Button>
 	</div>
-{:else}
+{:else if upcomingEvents.length}
 <ol class="events">
 	{#each upcomingEvents as ev, i (ev.name)}
 		<li use:reveal={i}>
@@ -59,6 +66,21 @@
 {/if}
 
 <style>
+	.turas {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 1rem;
+		padding-block: 1.5rem;
+		border-block: 1px solid var(--line);
+		margin-bottom: 1.25rem;
+	}
+
+	.turas h3 {
+		margin: 0;
+	}
+
 	.empty {
 		display: flex;
 		flex-direction: column;

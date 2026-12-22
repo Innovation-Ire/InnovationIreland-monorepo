@@ -8,3 +8,10 @@ dist/
 .DS_Store
 *.log
 assests/
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+*.tfplan
+crash.log
